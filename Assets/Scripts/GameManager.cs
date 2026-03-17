@@ -25,7 +25,10 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        BestScoreName.text = $"Best Score: {MainManager.Instance.highScorePlayer} : {MainManager.Instance.highScore} ";
+        if (MainManager.Instance.highScore > 0)
+        {
+            BestScoreName.text = $"Best Score: {MainManager.Instance.highScorePlayer} : {MainManager.Instance.highScore} ";
+        }
         ScoreText.text = $"Let's play, {MainManager.Instance.playerName}!";
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
